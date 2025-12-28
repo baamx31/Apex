@@ -1,0 +1,29 @@
+﻿@page "{id:int}"
+@model Apex.Events.Pages.Guests.EditModel
+
+<h2>Edit Guest</h2>
+
+@if (Model.Guest == null)
+{
+    <div class="alert alert-danger">Guest not found.</div>
+}
+else
+{
+    <form method="post">
+        <input type="hidden" asp-for="Guest.Id" />
+
+        <div class="form-group">
+            <label>Name</label>
+            <input asp-for="Guest.Name" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input asp-for="Guest.Email" class="form-control" />
+        </div>
+
+        <br />
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a class="btn btn-secondary" href="/Guests/Index">Back</a>
+    </form>
+}

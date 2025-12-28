@@ -1,0 +1,45 @@
+﻿@page "{id:int}"
+@model Apex.Events.Pages.Staff.DetailsModel
+
+<h2>Staff Details</h2>
+
+<div class="card p-3 mb-3">
+    <h4>@Model.StaffMember.Name</h4>
+    <p>
+        <strong>Email:</strong> @Model.StaffMember.Email <br />
+        <strong>First Aider:</strong> @(Model.StaffMember.IsFirstAider ? "Yes" : "No")
+    </p>
+</div>
+
+<h4>Assigned Events (@Model.AssignedEvents.Count)</h4>
+
+@if (Model.AssignedEvents.Count == 0)
+{
+    <p class="text-muted">Not assigned to any events.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Event</th>
+                <th>Date</th>
+                <th>Cancelled</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var e in Model.AssignedEvents)
+            {
+                <tr>
+                    <td>
+                        <a asp-page="/Events/Details" asp-route-id="@e.Id">@e.Title</a>
+                    </td>
+                    <td>@e.Date.ToShortDateString()</td>
+                    <td>@(e.IsCancelled ? "✔" : "✘")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-page="Index" class="btn btn-secondary">Back</a>

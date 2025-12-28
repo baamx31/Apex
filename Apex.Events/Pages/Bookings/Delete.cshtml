@@ -1,0 +1,29 @@
+﻿@page "{id:int}"
+@model Apex.Events.Pages.Bookings.DeleteModel
+
+<h2>Cancel Booking</h2>
+
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">
+        @Model.ErrorMessage
+    </div>
+}
+
+<table class="table table-bordered">
+    <tr>
+        <th>Guest</th>
+        <td>@Model.Booking.Guest.Name (@Model.Booking.Guest.Email)</td>
+    </tr>
+    <tr>
+        <th>Event</th>
+        <td>@Model.Booking.Event.Title (@Model.Booking.Event.Date.ToShortDateString())</td>
+    </tr>
+</table>
+
+<form method="post">
+    <button type="submit" class="btn btn-danger" @(Model.ErrorMessage != null ? "disabled" : "")>
+        Cancel Booking
+    </button>
+    <a class="btn btn-secondary" asp-page="/Bookings/Index">Back</a>
+</form>

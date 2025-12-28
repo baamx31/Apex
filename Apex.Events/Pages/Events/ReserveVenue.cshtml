@@ -1,0 +1,33 @@
+﻿@page "{id:int}"
+@model Apex.Events.Pages.Events.ReserveVenueModel
+
+<h2>Reserve / Change Venue</h2>
+
+<div class="card p-3 mb-3">
+    <p><strong>Event:</strong> @Model.Event.Title</p>
+    <p><strong>Date:</strong> @Model.Event.Date.ToShortDateString()</p>
+    <p><strong>Type:</strong> @Model.Event.EventType.Name (@Model.Event.EventTypeId)</p>
+    <p><strong>Current Venue:</strong> @(string.IsNullOrWhiteSpace(Model.Event.VenueName) ? "Not booked" : Model.Event.VenueName)</p>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <div class="alert alert-warning">@Model.ErrorMessage</div>
+}
+
+<form method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <label class="form-label">Available Venues</label>
+    <select class="form-control" asp-for="SelectedVenueCode">
+        <option value="">-- Select Venue --</option>
+        @foreach (var v in Model.AvailableVenues)
+        {
+            <option value="@v.Code">@v.Name (@v.Code)</option>
+        }
+    </select>
+
+    <br />
+    <button class="btn btn-primary" type="submit">Reserve</button>
+    <a class="btn btn-secondary" asp-page="Details" asp-route-id="@Model.Id">Back</a>
+</form>

@@ -1,0 +1,109 @@
+﻿@page "{id:int}"
+@model Apex.Events.Pages.Events.DetailsModel
+
+<h2>Event Details</h2>
+
+@if (Model.Event.IsCancelled)
+{
+    <div class="alert alert-warning">
+        This event was cancelled on @Model.Event.CancelledAt?.ToString("dd MMM yyyy HH:mm").
+    </div>
+}
+
+<div class="card p-3 mb-3">
+    <h4>@Model.Event.Title</h4>
+
+    <p>
+        <strong>Date:</strong> @Model.Event.Date.ToShortDateString() <br />
+        <strong>Location:</strong> @Model.Event.Location <br />
+        <strong>Type:</strong> @Model.Event.EventType.Name <br />
+        <strong>Venue:</strong> @(string.IsNullOrWhiteSpace(Model.Event.VenueName) ? "Not booked" : Model.Event.VenueName)
+    </p>
+
+    <div class="mt-2">
+        @if (!Model.Event.IsCancelled)
+        {
+            <a class="btn btn-primary"
+               asp-page="/Events/ReserveVenue"
+               asp-route-id="@Model.Event.Id">
+                Reserve / Change Venue
+            </a>
+
+            <a class="btn btn-info"
+               asp-page="/Events/Staffing"
+               asp-route-id="@Model.Event.Id">
+                Staffing
+            </a>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Event.VenueReservationReference))
+            {
+                <a class="btn btn-danger"
+                   asp-page="/Events/CancelVenue"
+                   asp-route-id="@Model.Event.Id">
+                    Cancel Venue
+                </a>
+            }
+
+            <a class="btn btn-warning"
+               asp-page="/Events/Cancel"
+               asp-route-id="@Model.Event.Id">
+                Cancel Event
+            </a>
+        }
+    </div>
+</div>
+
+<hr />
+
+<h4>Staff (@Model.StaffAssigned.Count)</h4>
+@if (Model.StaffAssigned.Count == 0)
+{
+    <p class="text-muted">No staff assigned.</p>
+}
+else
+{
+    <ul>
+        @foreach (var s in Model.StaffAssigned)
+        {
+            <li>
+                @s.Name
+                @if (s.IsFirstAider)
+                {
+                    <span class="badge bg-success ms-2">First Aider</span>
+                }
+            </li>
+        }
+    </ul>
+}
+
+<hr />
+
+<h4>Guests (@Model.GuestBookings.Count)</h4>
+
+<a class="btn btn-success mb-3"
+   asp-page="/Bookings/Create"
+   asp-route-eventId="@Model.Event.Id">
+    + Add Guest to This Event
+</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Attended</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var b in Model.GuestBookings)
+        {
+            <tr>
+                <td>@b.Guest.Name</td>
+                <td>@b.Guest.Email</td>
+                <td>@(b.HasAttended ? "✔" : "✘")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a class="btn btn-secondary" asp-page="/Events/Index">Back</a>

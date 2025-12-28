@@ -1,0 +1,45 @@
+﻿@page
+@model Apex.Events.Pages.Guests.IndexModel
+
+<h2>Guests</h2>
+
+<a class="btn btn-success mb-3" href="/Guests/Create">+ Add Guest</a>
+
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th style="width:260px;">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var g in Model.Guests)
+        {
+            <tr>
+                <td>@g.Name</td>
+                <td>@g.Email</td>
+                <td>
+                    <a class="btn btn-sm btn-primary"
+                       asp-page="/Guests/Details"
+                       asp-route-id="@g.Id">
+                        Details
+                    </a>
+
+                    <a class="btn btn-sm btn-warning"
+                       asp-page="/Guests/Edit"
+                       asp-route-id="@g.Id">
+                        Edit
+                    </a>
+
+                    <a class="btn btn-sm btn-danger"
+                       asp-page="/Guests/Delete"
+                       asp-route-id="@g.Id">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,28 @@
+﻿@page "{id:int}"
+@model Apex.Events.Pages.Events.CancelModel
+
+<h2>Cancel Event</h2>
+
+<div class="alert alert-danger">
+    Are you sure you want to cancel this event?
+    This will:
+    <ul>
+        <li>Mark the event as cancelled</li>
+        <li>Release venue reservation (if booked)</li>
+        <li>Remove staff assignments (free staff)</li>
+    </ul>
+</div>
+
+<div class="card p-3 mb-3">
+    <h4>@Model.Event.Title</h4>
+    <p>
+        <strong>Date:</strong> @Model.Event.Date.ToShortDateString()<br />
+        <strong>Venue:</strong> @(string.IsNullOrWhiteSpace(Model.Event.VenueName) ? "Not booked" : Model.Event.VenueName)<br />
+        <strong>Reservation Ref:</strong> @(string.IsNullOrWhiteSpace(Model.Event.VenueReservationReference) ? "-" : Model.Event.VenueReservationReference)
+    </p>
+</div>
+
+<form method="post">
+    <button class="btn btn-danger" type="submit">Yes, cancel event</button>
+    <a class="btn btn-secondary" asp-page="Details" asp-route-id="@Model.Event.Id">Back</a>
+</form>

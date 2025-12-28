@@ -1,0 +1,56 @@
+﻿@page
+@model Apex.Events.Pages.Events.IndexModel
+
+<h2>All Events</h2>
+
+<a class="btn btn-success mb-3" asp-page="Create">+ Add Event</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Location</th>
+            <th>Venue</th>
+            <th>Guests</th>
+            <th>Warnings</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model.Events)
+        {
+            <tr>
+                <td>
+                    @e.Title
+                    @if (e.IsCancelled)
+                    {
+                        <span class="badge bg-secondary ms-2">Cancelled</span>
+                    }
+                </td>
+                <td>@e.Date.ToShortDateString()</td>
+                <td>@e.EventTypeName</td>
+                <td>@e.Location</td>
+                <td>@(string.IsNullOrWhiteSpace(e.VenueName) ? "Not booked" : e.VenueName)</td>
+                <td>@e.GuestCount</td>
+
+                <td>
+                    @if (!e.IsCancelled && !e.HasFirstAider)
+                    {
+                        <span class="badge bg-warning text-dark">No First Aider</span>
+                    }
+                </td>
+
+                <td>
+                    <a class="btn btn-primary btn-sm" asp-page="Details" asp-route-id="@e.Id">Details</a>
+
+                    @if (!e.IsCancelled)
+                    {
+                        <a class="btn btn-warning btn-sm" asp-page="Edit" asp-route-id="@e.Id">Edit</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

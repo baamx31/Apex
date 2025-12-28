@@ -1,0 +1,15 @@
+﻿@page "{id:int}"
+@model Apex.Events.Pages.Events.CancelVenueModel
+
+<h2>Cancel Venue</h2>
+
+<div class="card p-3 mb-3">
+    <p><strong>Event:</strong> @Model.Event!.Title</p>
+    <p><strong>Venue:</strong> @Model.Event!.VenueName (@Model.Event!.VenueCode)</p>
+    <p><strong>Reference:</strong> @Model.Event!.VenueReservationReference</p>
+</div>
+
+<form method="post">
+    <button class="btn btn-danger" type="submit">Confirm Cancel</button>
+    <a class="btn btn-secondary" asp-page="/Events/Details" asp-route-id="@Model.Event!.Id">Back</a>
+</form>

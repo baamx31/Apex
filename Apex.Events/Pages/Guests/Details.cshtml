@@ -1,0 +1,40 @@
+﻿@page "{id:int}"
+@model Apex.Events.Pages.Guests.DetailsModel
+
+<h2>Guest Details</h2>
+
+@if (Model.Guest == null)
+{
+    <div class="alert alert-danger">Guest not found.</div>
+}
+else
+{
+    <div class="card p-3 mb-3">
+        <h4>@Model.Guest.Name</h4>
+        <p><strong>Email:</strong> @Model.Guest.Email</p>
+    </div>
+
+    <h4>Events (@Model.Bookings.Count)</h4>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Event</th>
+                <th>Date</th>
+                <th>Attended</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var b in Model.Bookings)
+            {
+                <tr>
+                    <td>@b.Event.Title</td>
+                    <td>@b.Event.Date.ToShortDateString()</td>
+                    <td>@(b.HasAttended ? "✔" : "✘")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a class="btn btn-secondary" href="/Guests/Index">Back</a>
+}
