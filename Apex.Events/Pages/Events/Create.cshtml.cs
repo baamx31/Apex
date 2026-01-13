@@ -33,7 +33,6 @@ namespace Apex.Events.Pages.Events
             if (!ModelState.IsValid)
                 return Page();
 
-            // EventTypeId is string now (CON/MET/PTY/WED)
             if (string.IsNullOrWhiteSpace(Input.EventTypeId))
             {
                 ModelState.AddModelError(string.Empty, "Please select an Event Type.");

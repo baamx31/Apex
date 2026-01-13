@@ -172,7 +172,7 @@ namespace Apex.Venues.Data
                 startDate = new DateTime(targetYear, 01, tagetJanDay);
                 if (startDate.DayOfWeek == DayOfWeek.Monday)    // Avoid first Monday in the year - normally a Bank Holiday
                 {
-                    startDate = startDate.AddDays(1);
+                    startDate = startDate.AddDays(1);   
                 }
             }
 

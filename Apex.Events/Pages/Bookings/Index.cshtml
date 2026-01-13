@@ -39,11 +39,21 @@
 
                     @if (canCancel)
                     {
-                        <a class="btn btn-sm btn-danger"
-                           asp-page="/Bookings/Delete"
-                           asp-route-id="@b.Id">
-                            Cancel
-                        </a>
+                        if (User.IsInRole("Manager") || User.IsInRole("TeamLeader"))
+                        {
+                            <a class="btn btn-sm btn-danger"
+                               asp-page="/Bookings/Delete"
+                               asp-route-id="@b.Id">
+                                Cancel
+                            </a>
+                        }
+                        else
+                        {
+                            <button class="btn btn-sm btn-secondary" disabled
+                                    title="Only Team Leaders or Managers can cancel bookings">
+                                Cancel
+                            </button>
+                        }
                     }
                     else
                     {

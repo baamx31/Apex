@@ -3,13 +3,27 @@
 
 <h2>Staff</h2>
 
-<a class="btn btn-success mb-3" asp-page="Create">+ Add Staff</a>
+@{
+    string DisplayRole(string? role) => role == "TeamLeader" ? "Team Leader" : (role ?? "");
+}
+
+@if (User.IsInRole("Manager"))
+{
+    <a class="btn btn-success mb-3" asp-page="Create">+ Add Staff</a>
+}
+else
+{
+    <div class="alert alert-info">
+        Only <strong>Managers</strong> can create or edit staff details.
+    </div>
+}
 
 <table class="table table-striped">
     <thead>
         <tr>
             <th>Name</th>
             <th>Email</th>
+            <th>Role</th>
             <th>First Aider</th>
             <th>Actions</th>
         </tr>
@@ -20,10 +34,14 @@
             <tr>
                 <td>@s.Name</td>
                 <td>@s.Email</td>
+                <td>@DisplayRole(s.Role)</td>
                 <td>@(s.IsFirstAider ? "✔" : "✘")</td>
                 <td>
                     <a class="btn btn-primary btn-sm" asp-page="Details" asp-route-id="@s.Id">Details</a>
-                    <a class="btn btn-warning btn-sm" asp-page="Edit" asp-route-id="@s.Id">Edit</a>
+                    @if (User.IsInRole("Manager"))
+                    {
+                        <a class="btn btn-warning btn-sm" asp-page="Edit" asp-route-id="@s.Id">Edit</a>
+                    }
                 </td>
             </tr>
         }

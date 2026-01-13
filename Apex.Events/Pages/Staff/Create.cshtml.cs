@@ -1,24 +1,46 @@
 using Apex.Events.Data;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using StaffEntity = Apex.Events.Models.Staff;
 
 namespace Apex.Events.Pages.Staff
 {
+    [Authorize(Roles = "Manager")]
     public class CreateModel : PageModel
     {
         private readonly EventsDbContext _db;
+
+        private static readonly HashSet<string> AllowedRoles = new(StringComparer.OrdinalIgnoreCase)
+        {
+            "Manager",
+            "TeamLeader"
+        };
 
         public CreateModel(EventsDbContext db) => _db = db;
 
         [BindProperty]
         public StaffEntity Input { get; set; } = new();
 
+        public List<SelectListItem> RoleOptions { get; } = new()
+        {
+            new SelectListItem { Text = "Manager", Value = "Manager" },
+            new SelectListItem { Text = "Team Leader", Value = "TeamLeader" }
+        };
+
         public void OnGet() { }
 
         public async Task<IActionResult> OnPostAsync()
         {
+
             if (!ModelState.IsValid) return Page();
+
+            if (string.IsNullOrWhiteSpace(Input.Role) || !AllowedRoles.Contains(Input.Role))
+            {
+                ModelState.AddModelError("Input.Role", "Role must be either Manager or Team Leader.");
+                return Page();
+            }
 
             _db.Staff.Add(Input);
             await _db.SaveChangesAsync();

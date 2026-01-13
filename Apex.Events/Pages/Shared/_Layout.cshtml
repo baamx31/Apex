@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿@using System.Security.Claims
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -40,14 +41,35 @@
 
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-page="/Bookings/Index">Bookings</a>
+                        </li>
+
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-page="/Staff/Index">Staff</a>
-
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-page="/Privacy">Privacy</a>
                         </li>
 
+                    </ul>
+
+                    <ul class="navbar-nav">
+                        @{
+                            var roles = User.Claims
+                                .Where(c => c.Type == ClaimTypes.Role)
+                                .Select(c => c.Value)
+                                .Distinct()
+                                .ToList();
+                        }
+
+                        <li class="nav-item">
+                            <span class="navbar-text me-2">
+                                Hello, @User.Identity!.Name
+                                @if (roles.Count > 0)
+                                {
+                                    <span class="text-muted">(@string.Join(", ", roles))</span>
+                                }
+                            </span>
+                        </li>
                     </ul>
                 </div>
 

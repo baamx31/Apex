@@ -33,7 +33,7 @@ namespace Apex.Events.Services
         {
             var payload = new ReservationPostDto
             {
-                EventDate = eventDate.Date,
+                EventDate = eventDate,
                 VenueCode = venueCode
             };
 

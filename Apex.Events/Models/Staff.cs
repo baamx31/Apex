@@ -12,6 +12,10 @@ namespace Apex.Events.Models
         [EmailAddress]
         public string? Email { get; set; }
 
+        [Required]
+        [MaxLength(20)]
+        public string Role { get; set; } = "TeamLeader";
+
         // first aider flag for warning rule
         public bool IsFirstAider { get; set; }
 

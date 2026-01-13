@@ -25,13 +25,10 @@ namespace Apex.Events.Pages.Bookings
         {
             _db = db;
         }
-
-        // allow ?eventId=123 from Event Details page
         public async Task<IActionResult> OnGetAsync(int? eventId)
         {
             Guests = await _db.Guests.AsNoTracking().ToListAsync();
 
-            // Only show future (or today) + NOT cancelled events
             Events = await _db.Events
                 .Include(e => e.EventType)
                 .Where(e => !e.IsCancelled && e.Date.Date >= DateTime.Today)
@@ -44,7 +41,6 @@ namespace Apex.Events.Pages.Bookings
                 var selected = await _db.Events.AsNoTracking().FirstOrDefaultAsync(e => e.Id == eventId.Value);
                 if (selected == null) return NotFound();
 
-                // block if event is cancelled/past
                 if (selected.IsCancelled || selected.Date.Date < DateTime.Today)
                 {
                     ErrorMessage = "You can only add guests to upcoming (not cancelled) events.";
@@ -59,7 +55,6 @@ namespace Apex.Events.Pages.Bookings
 
         public async Task<IActionResult> OnPostAsync()
         {
-            // reload lists (so page still works if we return Page())
             Guests = await _db.Guests.AsNoTracking().ToListAsync();
             Events = await _db.Events
                 .Include(e => e.EventType)
@@ -71,7 +66,6 @@ namespace Apex.Events.Pages.Bookings
             if (!ModelState.IsValid)
                 return Page();
 
-            // Validate event exists + allowed
             var ev = await _db.Events.FirstOrDefaultAsync(e => e.Id == EventId);
             if (ev == null) return NotFound();
 

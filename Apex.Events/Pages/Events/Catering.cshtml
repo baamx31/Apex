@@ -1,0 +1,141 @@
+@page "{id:int}"
+@model Apex.Events.Pages.Events.CateringModel
+
+<h2>Catering for Event</h2>
+
+<div class="card p-3 mb-3">
+    <h4>@Model.Event.Title</h4>
+    <p><strong>Date:</strong> @Model.Event.Date.ToShortDateString()</p>
+    <p><strong>Type:</strong> @Model.Event.EventType.Name</p>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.ServiceError))
+{
+    <div class="alert alert-warning">@Model.ServiceError</div>
+}
+
+@if (Model.CurrentBooking == null)
+{
+    <div class="alert alert-info">
+        No catering booked for this event yet.
+    </div>
+
+    <h4>Book Catering</h4>
+
+    <form method="post" asp-page-handler="Book" asp-route-id="@Model.Event.Id">
+        <div class="mb-3">
+            <label class="form-label">Menu</label>
+            <select class="form-control" asp-for="SelectedMenuId">
+                <option value="">-- Select Menu --</option>
+                @foreach (var m in Model.Menus)
+                {
+                    <option value="@m.Id">@m.Title</option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Quantity</label>
+            <input class="form-control" asp-for="Quantity" type="number" min="1" />
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.FormError))
+        {
+            <div class="alert alert-danger">@Model.FormError</div>
+        }
+
+        <button class="btn btn-success" type="submit">Book Catering</button>
+        <a class="btn btn-secondary" asp-page="/Events/Details" asp-route-id="@Model.Event.Id">Back</a>
+    </form>
+
+    <hr />
+
+    <h5>Menus (what’s included)</h5>
+    @foreach (var m in Model.Menus)
+    {
+        <div class="mb-3">
+            <strong>@m.Title</strong>
+            @if (!m.Items.Any())
+            {
+                <div class="text-muted">No items in this menu.</div>
+            }
+            else
+            {
+                <ul>
+                    @foreach (var it in m.Items)
+                    {
+                        <li>@it.Name (@it.Price.ToString("C"))</li>
+                    }
+                </ul>
+            }
+        </div>
+    }
+}
+else
+{
+    <div class="alert alert-success">
+        Catering is booked.
+    </div>
+
+    <h4>Current Catering Booking</h4>
+    <p><strong>Booking ID:</strong> @Model.CurrentBooking.Id</p>
+    <p><strong>Menu:</strong> @Model.CurrentBooking.Menu.Title</p>
+    <p><strong>Quantity:</strong> @Model.CurrentBooking.Quantity</p>
+    <p><strong>Ordered:</strong> @Model.CurrentBooking.OrderedAt.ToLocalTime().ToString("dd MMM yyyy HH:mm")</p>
+
+    @if (Model.CurrentBooking.Menu.Items.Any())
+    {
+        <h5>Menu Items</h5>
+        <ul>
+            @foreach (var it in Model.CurrentBooking.Menu.Items)
+            {
+                <li>@it.Name (@it.Price.ToString("C"))</li>
+            }
+        </ul>
+    }
+
+    <hr />
+
+    <h5>Update Quantity</h5>
+    <form method="post" asp-page-handler="Update" asp-route-id="@Model.Event.Id">
+        <input type="hidden" name="bookingId" value="@Model.CurrentBooking.Id" />
+        <div class="mb-3">
+            <label class="form-label">New Quantity</label>
+            <input class="form-control" name="quantity" type="number" min="1" value="@Model.CurrentBooking.Quantity" />
+        </div>
+        <button class="btn btn-primary" type="submit">Update</button>
+    </form>
+
+    <hr />
+
+    <h5>Change Menu (Cancel + Rebook)</h5>
+    <form method="post" asp-page-handler="ChangeMenu" asp-route-id="@Model.Event.Id">
+        <input type="hidden" name="currentBookingId" value="@Model.CurrentBooking.Id" />
+        <div class="mb-3">
+            <label class="form-label">New Menu</label>
+            <select class="form-control" name="menuId">
+                <option value="">-- Select Menu --</option>
+                @foreach (var m in Model.Menus)
+                {
+                    <option value="@m.Id">@m.Title</option>
+                }
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Quantity</label>
+            <input class="form-control" name="quantity" type="number" min="1" value="@Model.CurrentBooking.Quantity" />
+        </div>
+
+        <button class="btn btn-warning" type="submit">Change Menu</button>
+    </form>
+
+    <hr />
+
+    <h5>Cancel Catering</h5>
+    <form method="post" asp-page-handler="Cancel" asp-route-id="@Model.Event.Id"
+          onsubmit="return confirm('Cancel catering for this event?');">
+        <input type="hidden" name="bookingId" value="@Model.CurrentBooking.Id" />
+        <button class="btn btn-danger" type="submit">Cancel Catering</button>
+        <a class="btn btn-secondary" asp-page="/Events/Details" asp-route-id="@Model.Event.Id">Back</a>
+    </form>
+}

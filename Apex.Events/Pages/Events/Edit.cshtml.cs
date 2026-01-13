@@ -46,7 +46,6 @@ public class EditModel : PageModel
         var ev = await _db.Events.FirstOrDefaultAsync(e => e.Id == Input.Id);
         if (ev == null) return NotFound();
 
-        // ICA: cannot edit date/type
         ev.Title = Input.Title;
         ev.Location = Input.Location;
 

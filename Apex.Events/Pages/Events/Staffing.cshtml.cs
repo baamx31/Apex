@@ -1,5 +1,6 @@
 ﻿using Apex.Events.Data;
 using Apex.Events.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
@@ -20,7 +21,6 @@ namespace Apex.Events.Pages.Events
         [BindProperty(SupportsGet = true)]
         public int Id { get; set; } // EventId
 
-        // IMPORTANT: nullable so blank option binds as null (not 0)
         [BindProperty]
         public int? StaffId { get; set; }
 
@@ -34,6 +34,7 @@ namespace Apex.Events.Pages.Events
             return Page();
         }
 
+        [Authorize(Roles = "Manager,TeamLeader")]
         public async Task<IActionResult> OnPostAddAsync()
         {
             await LoadPageDataAsync(Id);
@@ -62,6 +63,7 @@ namespace Apex.Events.Pages.Events
             return RedirectToPage(new { id = Id });
         }
 
+        [Authorize(Roles = "Manager,TeamLeader")]
         public async Task<IActionResult> OnPostRemoveAsync(int staffId)
         {
             var row = await _db.EventStaff.FirstOrDefaultAsync(es => es.EventId == Id && es.StaffId == staffId);

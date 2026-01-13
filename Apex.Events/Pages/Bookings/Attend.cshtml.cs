@@ -27,13 +27,8 @@ namespace Apex.Events.Pages.Bookings
 
             if (booking == null) return NotFound();
 
-            // rules
             if (booking.Event.IsCancelled)
                 ErrorMessage = "Cannot mark attendance for a cancelled event.";
-
-            // only allow attendance on the event date or after (not before)
-            if (booking.Event.Date.Date > DateTime.Today)
-                ErrorMessage = "You can only mark attendance on the event date (or after).";
 
             Booking = booking;
             return Page();
@@ -47,11 +42,16 @@ namespace Apex.Events.Pages.Bookings
 
             if (booking == null) return NotFound();
 
-            if (booking.Event.IsCancelled) return RedirectToPage("/Bookings/Index");
-            if (booking.Event.Date.Date > DateTime.Today) return RedirectToPage("/Bookings/Index");
+            if (booking.Event.IsCancelled)
+            {
+                TempData["Error"] = "Cannot mark attendance for a cancelled event.";
+                return RedirectToPage("/Bookings/Index");
+            }
 
             booking.HasAttended = true;
             await _db.SaveChangesAsync();
+
+            TempData["Success"] = "Attendance marked.";
 
             return RedirectToPage("/Bookings/Index");
         }

@@ -23,26 +23,38 @@
 {
     <div class="alert alert-info">
         There is no staff in the system yet.
-        <a class="btn btn-sm btn-success ms-2" asp-page="/Staff/Create">Create Staff</a>
+        @if (User.IsInRole("Manager"))
+        {
+            <a class="btn btn-sm btn-success ms-2" asp-page="/Staff/Create">Create Staff</a>
+        }
     </div>
 }
 else
 {
-    <h4>Add Staff</h4>
-    <form method="post" asp-page-handler="Add">
-        <input type="hidden" asp-for="Id" />
+    @if (User.IsInRole("Manager") || User.IsInRole("TeamLeader"))
+    {
+        <h4>Add Staff</h4>
+        <form method="post" asp-page-handler="Add">
+            <input type="hidden" asp-for="Id" />
 
-        <select class="form-control" asp-for="StaffId">
-            <option value="">-- select staff --</option>
-            @foreach (var s in Model.AllStaff)
-            {
-                <option value="@s.Id">@s.Name @(s.IsFirstAider ? "(First Aider)" : "")</option>
-            }
-        </select>
+            <select class="form-control" asp-for="StaffId">
+                <option value="">-- select staff --</option>
+                @foreach (var s in Model.AllStaff)
+                {
+                    <option value="@s.Id">@s.Name @(s.IsFirstAider ? "(First Aider)" : "")</option>
+                }
+            </select>
 
-        <br />
-        <button class="btn btn-primary" type="submit">Add</button>
-    </form>
+            <br />
+            <button class="btn btn-primary" type="submit">Add</button>
+        </form>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            Staffing changes are only permitted for <strong>Team Leaders</strong> or <strong>Managers</strong>.
+        </div>
+    }
 }
 
 <hr />
@@ -70,11 +82,14 @@ else
                     <td>@s.Name</td>
                     <td>@(s.IsFirstAider ? "✔" : "✘")</td>
                     <td>
-                        <form method="post" asp-page-handler="Remove">
-                            <input type="hidden" asp-for="Id" />
-                            <input type="hidden" name="staffId" value="@s.Id" />
-                            <button class="btn btn-danger btn-sm" type="submit">Remove</button>
-                        </form>
+                        @if (User.IsInRole("Manager") || User.IsInRole("TeamLeader"))
+                        {
+                            <form method="post" asp-page-handler="Remove">
+                                <input type="hidden" asp-for="Id" />
+                                <input type="hidden" name="staffId" value="@s.Id" />
+                                <button class="btn btn-danger btn-sm" type="submit">Remove</button>
+                            </form>
+                        }
                     </td>
                 </tr>
             }

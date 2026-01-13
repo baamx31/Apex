@@ -35,6 +35,12 @@
                 Staffing
             </a>
 
+            <a class="btn btn-success"
+               asp-page="/Events/Catering"
+               asp-route-id="@Model.Event.Id">
+                Catering
+            </a>
+
             @if (!string.IsNullOrWhiteSpace(Model.Event.VenueReservationReference))
             {
                 <a class="btn btn-danger"
@@ -76,7 +82,42 @@ else
     </ul>
 }
 
+
 <hr />
+
+<h4>Catering</h4>
+
+@if (!string.IsNullOrWhiteSpace(Model.CateringError))
+{
+    <div class="alert alert-warning">@Model.CateringError</div>
+}
+else if (Model.CateringBooking == null)
+{
+    <p class="text-muted">No catering booked for this event.</p>
+}
+else
+{
+    <p><strong>Booking ID:</strong> @Model.CateringBooking.Id</p>
+    <p><strong>Menu:</strong> @Model.CateringBooking.Menu.Title</p>
+    <p><strong>Quantity:</strong> @Model.CateringBooking.Quantity</p>
+    <p><strong>Ordered:</strong> @Model.CateringBooking.OrderedAt.ToLocalTime().ToString("dd MMM yyyy HH:mm")</p>
+
+    @if (Model.CateringBooking.Menu.Items.Any())
+    {
+        <ul>
+            @foreach (var it in Model.CateringBooking.Menu.Items)
+            {
+                <li>@it.Name (@it.Price.ToString("C"))</li>
+            }
+        </ul>
+    }
+}
+
+<a class="btn btn-success mb-3"
+   asp-page="/Events/Catering"
+   asp-route-id="@Model.Event.Id">
+    Manage Catering
+</a>
 
 <h4>Guests (@Model.GuestBookings.Count)</h4>
 

@@ -1,11 +1,13 @@
 ﻿using Apex.Events.Data;
 using Apex.Events.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 
 namespace Apex.Events.Pages.Bookings
 {
+    [Authorize(Roles = "Manager,TeamLeader")]
     public class DeleteModel : PageModel
     {
         private readonly EventsDbContext _db;
@@ -27,7 +29,6 @@ namespace Apex.Events.Pages.Bookings
 
             if (booking == null) return NotFound();
 
-            // block cancelling if past or cancelled event
             if (booking.Event.IsCancelled || booking.Event.Date.Date < DateTime.Today)
             {
                 ErrorMessage = "You can only cancel bookings for upcoming (not cancelled) events.";
@@ -47,7 +48,6 @@ namespace Apex.Events.Pages.Bookings
 
             if (booking.Event.IsCancelled || booking.Event.Date.Date < DateTime.Today)
             {
-                // safety: block on server too
                 return RedirectToPage("/Bookings/Index");
             }
 

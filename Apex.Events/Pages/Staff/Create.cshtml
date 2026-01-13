@@ -18,6 +18,12 @@
         <span asp-validation-for="Input.Email" class="text-danger"></span>
     </div>
 
+    <div class="form-group mt-2">
+        <label asp-for="Input.Role">Role</label>
+        <select asp-for="Input.Role" asp-items="Model.RoleOptions" class="form-select"></select>
+        <span asp-validation-for="Input.Role" class="text-danger"></span>
+    </div>
+
     <div class="form-check mt-2">
         <input asp-for="Input.IsFirstAider" class="form-check-input" />
         <label asp-for="Input.IsFirstAider" class="form-check-label">First Aider</label>

@@ -7,6 +7,7 @@
     <h4>@Model.StaffMember.Name</h4>
     <p>
         <strong>Email:</strong> @Model.StaffMember.Email <br />
+        <strong>Role:</strong> @(Model.StaffMember.Role == "TeamLeader" ? "Team Leader" : Model.StaffMember.Role) <br />
         <strong>First Aider:</strong> @(Model.StaffMember.IsFirstAider ? "Yes" : "No")
     </p>
 </div>

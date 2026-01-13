@@ -33,11 +33,14 @@
                         Edit
                     </a>
 
-                    <a class="btn btn-sm btn-danger"
-                       asp-page="/Guests/Delete"
-                       asp-route-id="@g.Id">
-                        Delete
-                    </a>
+                    @if (User.IsInRole("Manager") || User.IsInRole("TeamLeader"))
+                    {
+                        <a class="btn btn-sm btn-danger"
+                           asp-page="/Guests/Delete"
+                           asp-route-id="@g.Id">
+                            Delete
+                        </a>
+                    }
                 </td>
             </tr>
         }

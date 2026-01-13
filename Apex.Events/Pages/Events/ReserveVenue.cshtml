@@ -19,11 +19,13 @@
     <input type="hidden" asp-for="Id" />
 
     <label class="form-label">Available Venues</label>
-    <select class="form-control" asp-for="SelectedVenueCode">
+    <select class="form-control" asp-for="SelectedVenue">
         <option value="">-- Select Venue --</option>
         @foreach (var v in Model.AvailableVenues)
         {
-            <option value="@v.Code">@v.Name (@v.Code)</option>
+            <option value="@(v.Code + "|" + v.Date.ToString("O"))">
+                @v.Name (@v.Code) - @v.Date.ToShortDateString()
+            </option>
         }
     </select>
 

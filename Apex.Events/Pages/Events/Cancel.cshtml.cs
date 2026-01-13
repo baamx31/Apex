@@ -43,7 +43,6 @@ namespace Apex.Events.Pages.Events
             // 1) Release venue reservation if we have a reference
             if (!string.IsNullOrWhiteSpace(ev.VenueReservationReference))
             {
-                // best-effort cancel (don’t crash if Venues is down)
                 try
                 {
                     await _venues.CancelReservation(ev.VenueReservationReference);
